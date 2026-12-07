@@ -1,0 +1,38 @@
+menu "Corsair Vision"
+
+    config CORSAIR_DEBUG_MODE
+        bool "Verbose logs"
+        default n
+        help
+            Off (default): only warnings, errors and the dashboard MAC address
+            (needed to pair the vehicle bridge) are printed. Diagnostic logs are
+            compiled out and ESP-IDF components (Wi-Fi, ESP-NOW, SD, LVGL port...)
+            are limited to warnings at startup.
+
+            On: everything at INFO - touch/swipe, page changes and LVGL memory,
+            SPI3 switching, ESP-NOW traffic, light sensor, ECU status flags,
+            DTC capture, datalogger, alarms, timers and ESP-IDF component logs.
+
+            The few lines printed before the application starts (bootloader,
+            heap and flash init) follow "Component config -> Log -> Default log
+            verbosity" and "Bootloader config -> Bootloader log verbosity";
+            set both to Warning for a fully quiet boot.
+
+    config CORSAIR_LDR_DARK_RAW
+        int "Light sensor raw reading in the dark"
+        range 0 4095
+        default 800
+        help
+            Averaged ADC reading of the CYD light sensor (GPIO34, 0 dB, 12 bit)
+            in darkness. At or past this value auto brightness uses its minimum.
+            Enable debug mode to see live "LDR raw=" values in the log.
+
+    config CORSAIR_LDR_BRIGHT_RAW
+        int "Light sensor raw reading in bright light"
+        range 0 4095
+        default 20
+        help
+            Averaged ADC reading of the light sensor in bright daylight.
+            At or past this value auto brightness drives the backlight at 100%.
+
+endmenu
