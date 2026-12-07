@@ -74,7 +74,7 @@ Veículo, marcha lenta quente (primeiro quadro de `RAW00001.CSV`):
 - Valores marcados como "A conferir" e "(?)" divergem do scanner ou foram deduzidos de uma única captura. Para confirmá-los, compare duas capturas em que apenas um item mude.
 - Bit de mistura rica/pobre: o decoder lia o bit 2 do byte 31; o correto é o bit 1. Logs gravados antes dessa correção têm a coluna `O2_Rich` incorreta (concordava em apenas 57 % dos quadros).
 
-## Próximas capturas sugeridas
+## Capturas sugeridas
 
 1. **Partida a frio até aquecer:** confirmar o fator do byte 26 (RPM desejada deve cair com a temperatura) e observar os bits do byte 31.
 2. **Ignição ligada sem partida (~5 s), depois partida:** byte 32 bit 3 (bomba escorva e desliga) e contador 38/39 começando de zero.
